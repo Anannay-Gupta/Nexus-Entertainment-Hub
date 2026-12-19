@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Authorizes maintenance of shared titles, genres and assignments within the applicable record access.</description>
+    <isLicensed>false</isLicensed>
+    <label>Nexus Manage Catalogue</label>
+</CustomPermission>

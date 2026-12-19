@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Review_Last_Updated__c</fullName>
+    <description>Last review edit.</description>
+    <inlineHelpText>Record the latest review edit time.</inlineHelpText>
+    <label>Review Last Updated</label>
+    <type>DateTime</type>
+</CustomField>

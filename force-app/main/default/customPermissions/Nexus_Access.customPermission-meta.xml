@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Identifies Nexus members for application access checks.</description>
+    <isLicensed>false</isLicensed>
+    <label>Nexus Access</label>
+</CustomPermission>

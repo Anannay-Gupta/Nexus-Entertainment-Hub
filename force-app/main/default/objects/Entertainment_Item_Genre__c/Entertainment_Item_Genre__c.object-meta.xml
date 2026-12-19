@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Each record assigns a genre to a catalogue title. Both parents control access and the unique item and genre key distinguishes assignments.</description>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <label>Entertainment Item Genre</label>
+    <nameField>
+        <displayFormat>EIG-{000000}</displayFormat>
+        <label>Assignment Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Entertainment Item Genres</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+</CustomObject>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Profile_Image_URL__c</fullName>
+    <description>External image URL; validate provider/host policy.</description>
+    <inlineHelpText>Use a profile image from an approved host.</inlineHelpText>
+    <label>Profile Image URL</label>
+    <type>Url</type>
+</CustomField>

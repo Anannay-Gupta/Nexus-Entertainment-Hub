@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Public_Genres__c</fullName>
+    <description>Explicit validated Entertainment_Genre__c references, stored as a deduplicated list of IDs. Empty by default. Resolve to labels only. Never copy private preferences.</description>
+    <inlineHelpText>Store only validated genre IDs explicitly selected for public display.</inlineHelpText>
+    <label>Public Genres</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

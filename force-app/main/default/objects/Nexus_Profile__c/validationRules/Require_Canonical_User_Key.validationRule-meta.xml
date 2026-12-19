@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Canonical_User_Key</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    ISBLANK(User_Key__c),
+    LEN(User_Key__c) <> 18,
+    NOT(CONTAINS(User_Key__c, CASESAFEID(User__c)))
+)]]></errorConditionFormula>
+    <errorMessage>The user key is missing or inconsistent. Rebuild it from the linked user before saving.</errorMessage>
+</ValidationRule>

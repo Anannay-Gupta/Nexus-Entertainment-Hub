@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volumes_Only_For_Manga</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    NOT(ISPICKVAL(Entertainment_Item__r.Category__c, "Manga")),
+    OR(NOT(ISBLANK(Volumes_Read__c)), NOT(ISBLANK(Total_Volumes__c)))
+)]]></errorConditionFormula>
+    <errorMessage>Clear the volume fields. Only manga titles can have volume counts.</errorMessage>
+</ValidationRule>

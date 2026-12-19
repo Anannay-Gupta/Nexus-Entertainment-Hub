@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Each private profile links a Salesforce user to a unique Nexus handle and records the genres they choose to display. Inactive profiles are excluded from discovery.</description>
+    <externalSharingModel>Private</externalSharingModel>
+    <label>Nexus Profile</label>
+    <nameField>
+        <displayFormat>NP-{000000}</displayFormat>
+        <label>Profile Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Nexus Profiles</pluralLabel>
+    <sharingModel>Private</sharingModel>
+</CustomObject>

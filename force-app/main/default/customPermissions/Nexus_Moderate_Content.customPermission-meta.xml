@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Authorizes moderation workflows after verification of moderator membership and action scope.</description>
+    <isLicensed>false</isLicensed>
+    <label>Nexus Moderate Content</label>
+</CustomPermission>

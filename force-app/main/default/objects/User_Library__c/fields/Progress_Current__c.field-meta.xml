@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Progress_Current__c</fullName>
+    <description>Episodes, chapters or other supported progress unit.</description>
+    <inlineHelpText>Enter progress in the selected unit. Use chapters for manga.</inlineHelpText>
+    <label>Progress Current</label>
+    <precision>8</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

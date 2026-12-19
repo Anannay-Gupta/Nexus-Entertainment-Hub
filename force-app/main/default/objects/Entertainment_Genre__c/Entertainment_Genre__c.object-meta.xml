@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Category-specific genre labels distinguish provider taxonomies from locally defined genres for catalogue browsing and profile selections.</description>
+    <externalSharingModel>Private</externalSharingModel>
+    <label>Entertainment Genre</label>
+    <nameField>
+        <label>Genre Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Entertainment Genres</pluralLabel>
+    <sharingModel>Read</sharingModel>
+</CustomObject>

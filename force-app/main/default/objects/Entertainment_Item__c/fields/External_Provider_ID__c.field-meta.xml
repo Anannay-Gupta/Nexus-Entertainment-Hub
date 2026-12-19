@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Provider_ID__c</fullName>
+    <description>Provider's identifier.</description>
+    <inlineHelpText>Keep the exact identifier supplied by the source, including case.</inlineHelpText>
+    <label>External Provider ID</label>
+    <length>100</length>
+    <type>Text</type>
+</CustomField>

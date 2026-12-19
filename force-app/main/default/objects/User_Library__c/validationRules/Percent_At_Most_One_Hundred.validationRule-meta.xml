@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Percent_At_Most_One_Hundred</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    ISPICKVAL(Progress_Unit__c, "Percent"),
+    OR(Progress_Current__c > 100, Progress_Total__c > 100)
+)]]></errorConditionFormula>
+    <errorDisplayField>Progress_Unit__c</errorDisplayField>
+    <errorMessage>Keep percentage progress and its total at or below 100.</errorMessage>
+</ValidationRule>

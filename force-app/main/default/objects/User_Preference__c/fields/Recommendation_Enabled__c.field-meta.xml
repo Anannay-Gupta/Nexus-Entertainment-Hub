@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recommendation_Enabled__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Allows user to disable personalised suggestions.</description>
+    <inlineHelpText>Clear to disable personalized recommendations.</inlineHelpText>
+    <label>Recommendation Enabled</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nonnegative_External_Rating_Count</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[External_Rating_Count__c < 0]]></errorConditionFormula>
+    <errorDisplayField>External_Rating_Count__c</errorDisplayField>
+    <errorMessage>Enter zero or a positive rating count, or leave it blank if unknown.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Owner_Must_Match_User</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(ISBLANK(User__c), OwnerId <> User__c)]]></errorConditionFormula>
+    <errorMessage>The linked user is required and must match the record owner.</errorMessage>
+</ValidationRule>

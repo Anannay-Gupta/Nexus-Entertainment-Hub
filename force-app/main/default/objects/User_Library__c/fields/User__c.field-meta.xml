@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The person whose library entry this is.</description>
+    <inlineHelpText>Select the user who owns this library entry.</inlineHelpText>
+    <label>User</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>User Libraries</relationshipLabel>
+    <relationshipName>Nexus_Library_Entries</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

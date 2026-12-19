@@ -1,0 +1,43 @@
+# Project status
+
+**Phase 1E.1 passed check-only validation on NexusDev. No deployment.**
+
+The [validation report](PHASE_1E_VALIDATION.md) records the corrected source check 0Afaj00000vsOm6CAE. All 93 components passed with zero errors and zero Apex tests. Runtime access and trusted key generation remain outstanding.
+
+Start with the [decision register](ARCHITECTURE_REVIEW.md). Compare [Data Model v1.2.1](Nexus_Data_Model_v1.2.1.md) and [SRS v1.4](Nexus_SRS_v1.4.md) with the unchanged [original model](../Nexus_Data_Model.docx) and [original SRS](../SRS.docx). The revision retains 24 custom objects.
+
+NexusDev was previously verified as Developer Edition. Phase 1A made no org connection or deployment. No runtime tests have run.
+
+Read the [architecture](ARCHITECTURE.md), [security design](SECURITY_DESIGN.md), [plan](DEVELOPMENT_PLAN.md) and [standards](DEVELOPMENT_STANDARDS.md).
+
+All eleven decisions are incorporated. See [provider evidence and accounting](API_PROVIDER_LIMITS.md).
+
+## Phase 1A · Local verification
+
+Created four object definitions and 28 custom fields under force-app/main/default/objects. Profile has eight fields, item fourteen, genre three and the junction three. Genre uses the standard text Name. Other records use auto-number Names. Unspecified long text lengths use 32,768 characters. Item is the primary master and genre the secondary master.
+
+Offline Salesforce CLI source conversion completed without warnings. Local XML checks covered the model field inventory, required flags, uniqueness, external IDs, picklist values, numeric precision and relationship targets. No org validation has run.
+
+Later work must populate and protect the three unique keys, enforce owner consistency, validate public genre references and implement permissions and controlled reads. Unique fields alone do not enforce these rules for blank keys.
+
+## Phase 1B · Local verification
+
+Added User_Library__c (16 fields), User_Rating__c (8) and User_Preference__c (5). All use private sharing, auto-number Names and 32,768-character long text areas. Preferences use a multi-select category picklist and private genre text. Library status contains the combined category values.
+
+Offline Salesforce CLI conversion passed for seven objects and 57 fields without warnings. Local checks covered the model inventory, types, required flags, lookup targets, defaults, numeric precision, restricted picklists and unique external IDs. Phase 1A hashes were unchanged. No org connection, deployment or runtime tests.
+
+## Phase 1C · Local verification
+
+Added 22 active validation rules across all seven objects. Owner checks compare OwnerId to User__c. Every unique external key must be supplied and match its source. Use canonical 18-character IDs, joined with a colon in user then title or title then genre order. Provider keys use uppercase provider and trimmed uppercase resource type followed by the case-preserved native ID. Missing keys block saves until supplied. Rules do not generate them.
+
+The library allows blank status and checks selected statuses against title category. It checks progress and volume bounds, manga units, percentage limits and public favourite eligibility. Ratings must be 1–10. External rating counts cannot be negative. An external genre ID needs a provider, and genre assignments need matching nonblank categories. Child validations run on child saves. Recheck dependents when changing a parent category in future service logic.
+
+Offline Salesforce CLI conversion passed without warnings. XML and reference checks passed. A local simulation exercised 153 examples including all 12 statuses across five categories, blank values and key case differences. It used preformatted IDs and simulated formula functions. Salesforce compilation and runtime behavior have not been tested.
+
+Pending work includes server-generated and protected keys, permission enforcement, owner-only notes and tags, public genre validation and private response filtering. No Apex, triggers, LWCs or automation were added.
+
+## Phase 1D · Local verification
+
+Created Nexus_User, Nexus_Moderator and Nexus_Admin with four custom permissions. Verified the existing internal and external sharing defaults for all seven objects. See the [foundation access matrix](SECURITY_DESIGN.md#phase-1d--local-foundation-grants) for role scope and intentional exclusions.
+
+Offline conversion completed without warnings. Read back all seven new files and checked object grants, field references against 57 fields, required-field exclusions, custom permission mappings and sensitive fields. Neither supplemental set increases personal record access. No assignments, org connection, deployment or runtime tests occurred. Effective access, hierarchy configuration, protected writes and service authorization remain unverified in Salesforce.

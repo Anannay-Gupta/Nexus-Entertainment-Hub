@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Match_Genre_To_Item_Category</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    ISBLANK(TEXT(Entertainment_Item__r.Category__c)),
+    ISBLANK(TEXT(Entertainment_Genre__r.Genre_Category__c)),
+    TEXT(Entertainment_Item__r.Category__c) <> TEXT(Entertainment_Genre__r.Genre_Category__c)
+)]]></errorConditionFormula>
+    <errorDisplayField>Entertainment_Genre__c</errorDisplayField>
+    <errorMessage>Assign a category to both the title and genre, then choose a genre in the same category.</errorMessage>
+</ValidationRule>

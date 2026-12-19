@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volumes_Within_Bounds</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    Volumes_Read__c < 0,
+    Total_Volumes__c < 0,
+    AND(
+        NOT(ISBLANK(Total_Volumes__c)),
+        Volumes_Read__c > Total_Volumes__c
+    )
+)]]></errorConditionFormula>
+    <errorMessage>Volumes must be nonnegative and cannot exceed the total. Leave an unknown total blank.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Canonical_Library_Key</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    ISBLANK(Library_Key__c),
+    LEN(Library_Key__c) <> 37,
+    NOT(CONTAINS(Library_Key__c, CASESAFEID(User__c) & ":" & CASESAFEID(Entertainment_Item__c)))
+)]]></errorConditionFormula>
+    <errorMessage>The library key is missing or inconsistent. Rebuild it from the linked records before saving.</errorMessage>
+</ValidationRule>

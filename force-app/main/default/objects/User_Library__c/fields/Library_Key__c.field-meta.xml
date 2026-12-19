@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Library_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Composite UserId + EntertainmentItemId; guarantees one entry per user/title.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Use the canonical user and catalogue item IDs in that order.</inlineHelpText>
+    <label>Library Key</label>
+    <length>100</length>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

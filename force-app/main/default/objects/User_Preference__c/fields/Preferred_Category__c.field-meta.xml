@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Preferred_Category__c</fullName>
+    <description>Categories used for discovery.</description>
+    <inlineHelpText>Select one or more categories to guide discovery.</inlineHelpText>
+    <label>Preferred Category</label>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Movie</fullName>
+                <default>false</default>
+                <label>Movie</label>
+            </value>
+            <value>
+                <fullName>TV Series</fullName>
+                <default>false</default>
+                <label>TV Series</label>
+            </value>
+            <value>
+                <fullName>Anime</fullName>
+                <default>false</default>
+                <label>Anime</label>
+            </value>
+            <value>
+                <fullName>Manga</fullName>
+                <default>false</default>
+                <label>Manga</label>
+            </value>
+            <value>
+                <fullName>Video Game</fullName>
+                <default>false</default>
+                <label>Video Game</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Matches_Title_Category</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    NOT(ISBLANK(TEXT(Status__c))),
+    NOT(OR(
+        AND(
+            OR(ISPICKVAL(Entertainment_Item__r.Category__c, "Movie"), ISPICKVAL(Entertainment_Item__r.Category__c, "TV Series")),
+            OR(ISPICKVAL(Status__c, "Watchlist"), ISPICKVAL(Status__c, "Watched"))
+        ),
+        AND(
+            ISPICKVAL(Entertainment_Item__r.Category__c, "Anime"),
+            OR(ISPICKVAL(Status__c, "Plan to Watch"), ISPICKVAL(Status__c, "Watching"), ISPICKVAL(Status__c, "Completed"), ISPICKVAL(Status__c, "On Hold"), ISPICKVAL(Status__c, "Dropped"))
+        ),
+        AND(
+            ISPICKVAL(Entertainment_Item__r.Category__c, "Manga"),
+            OR(ISPICKVAL(Status__c, "Plan to Read"), ISPICKVAL(Status__c, "Reading"), ISPICKVAL(Status__c, "Completed"), ISPICKVAL(Status__c, "On Hold"), ISPICKVAL(Status__c, "Dropped"))
+        ),
+        AND(
+            ISPICKVAL(Entertainment_Item__r.Category__c, "Video Game"),
+            OR(ISPICKVAL(Status__c, "Backlog"), ISPICKVAL(Status__c, "Currently Playing"), ISPICKVAL(Status__c, "Completed"), ISPICKVAL(Status__c, "Abandoned"))
+        )
+    ))
+)]]></errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Choose a tracking status supported by the title’s category. If the category is missing, classify the title first.</errorMessage>
+</ValidationRule>

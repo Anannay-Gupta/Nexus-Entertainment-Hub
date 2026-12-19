@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Favourite__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Personal favourite flag.</description>
+    <inlineHelpText>Mark this as a personal favourite without publishing it.</inlineHelpText>
+    <label>Is Favourite</label>
+    <type>Checkbox</type>
+</CustomField>

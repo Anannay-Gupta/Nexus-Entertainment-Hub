@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Public_Favourite_Eligibility</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    Show_As_Public_Favourite__c,
+    OR(NOT(Is_Favourite__c), NOT(ISPICKVAL(Visibility__c, "Public")))
+)]]></errorConditionFormula>
+    <errorDisplayField>Show_As_Public_Favourite__c</errorDisplayField>
+    <errorMessage>Clear the public favourite option unless this title is a favourite with Public visibility.</errorMessage>
+</ValidationRule>

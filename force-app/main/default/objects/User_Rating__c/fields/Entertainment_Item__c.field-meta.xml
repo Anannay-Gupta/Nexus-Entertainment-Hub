@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Entertainment_Item__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Rated title.</description>
+    <inlineHelpText>Choose the catalogue title being rated.</inlineHelpText>
+    <label>Entertainment Item</label>
+    <referenceTo>Entertainment_Item__c</referenceTo>
+    <relationshipLabel>User Ratings</relationshipLabel>
+    <relationshipName>Nexus_Ratings</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

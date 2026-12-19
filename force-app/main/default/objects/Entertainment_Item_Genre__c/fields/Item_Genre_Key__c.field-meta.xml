@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Item_Genre_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Composite key to prevent duplicate assignment.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Use the canonical item ID followed by the genre ID, separated by a colon.</inlineHelpText>
+    <label>Item Genre Key</label>
+    <length>100</length>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

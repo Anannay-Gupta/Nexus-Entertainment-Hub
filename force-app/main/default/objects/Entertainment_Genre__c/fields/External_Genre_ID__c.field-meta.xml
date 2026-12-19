@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Genre_ID__c</fullName>
+    <description>Provider genre identifier, if available.</description>
+    <inlineHelpText>Preserve the source genre identifier when supplied.</inlineHelpText>
+    <label>External Genre ID</label>
+    <length>100</length>
+    <type>Text</type>
+</CustomField>

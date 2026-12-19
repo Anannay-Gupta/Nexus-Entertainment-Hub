@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Provider__c</fullName>
+    <description>Primary source used for the record.</description>
+    <inlineHelpText>Select the source of this catalogue record.</inlineHelpText>
+    <label>External Provider</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>TMDB</fullName>
+                <default>false</default>
+                <label>TMDB</label>
+            </value>
+            <value>
+                <fullName>RAWG</fullName>
+                <default>false</default>
+                <label>RAWG</label>
+            </value>
+            <value>
+                <fullName>AniList</fullName>
+                <default>false</default>
+                <label>AniList</label>
+            </value>
+            <value>
+                <fullName>Kitsu</fullName>
+                <default>false</default>
+                <label>Kitsu</label>
+            </value>
+            <value>
+                <fullName>MangaDex</fullName>
+                <default>false</default>
+                <label>MangaDex</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

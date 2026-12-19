@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <description>Keep Anime distinct from TV Series and Manga.</description>
+    <inlineHelpText>Select the Nexus category independently of the provider resource type.</inlineHelpText>
+    <label>Category</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Movie</fullName>
+                <default>false</default>
+                <label>Movie</label>
+            </value>
+            <value>
+                <fullName>TV Series</fullName>
+                <default>false</default>
+                <label>TV Series</label>
+            </value>
+            <value>
+                <fullName>Anime</fullName>
+                <default>false</default>
+                <label>Anime</label>
+            </value>
+            <value>
+                <fullName>Manga</fullName>
+                <default>false</default>
+                <label>Manga</label>
+            </value>
+            <value>
+                <fullName>Video Game</fullName>
+                <default>false</default>
+                <label>Video Game</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

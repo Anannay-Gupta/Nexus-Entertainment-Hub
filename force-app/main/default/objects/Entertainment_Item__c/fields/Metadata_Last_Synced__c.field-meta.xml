@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Metadata_Last_Synced__c</fullName>
+    <description>Last successful metadata refresh.</description>
+    <inlineHelpText>Record the time of the last successful refresh.</inlineHelpText>
+    <label>Metadata Last Synced</label>
+    <type>DateTime</type>
+</CustomField>

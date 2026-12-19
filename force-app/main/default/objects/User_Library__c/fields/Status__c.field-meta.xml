@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <description>Movie/TV: Watchlist, Watched. Anime: Plan to Watch, Watching, Completed, On Hold, Dropped. Manga: Plan to Read, Reading, Completed, On Hold, Dropped. Games: Backlog, Currently Playing, Completed, Abandoned.</description>
+    <inlineHelpText>Choose a status appropriate to the category of the selected title.</inlineHelpText>
+    <label>Status</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Watchlist</fullName>
+                <default>false</default>
+                <label>Watchlist</label>
+            </value>
+            <value>
+                <fullName>Watched</fullName>
+                <default>false</default>
+                <label>Watched</label>
+            </value>
+            <value>
+                <fullName>Plan to Watch</fullName>
+                <default>false</default>
+                <label>Plan to Watch</label>
+            </value>
+            <value>
+                <fullName>Watching</fullName>
+                <default>false</default>
+                <label>Watching</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>On Hold</fullName>
+                <default>false</default>
+                <label>On Hold</label>
+            </value>
+            <value>
+                <fullName>Dropped</fullName>
+                <default>false</default>
+                <label>Dropped</label>
+            </value>
+            <value>
+                <fullName>Plan to Read</fullName>
+                <default>false</default>
+                <label>Plan to Read</label>
+            </value>
+            <value>
+                <fullName>Reading</fullName>
+                <default>false</default>
+                <label>Reading</label>
+            </value>
+            <value>
+                <fullName>Backlog</fullName>
+                <default>false</default>
+                <label>Backlog</label>
+            </value>
+            <value>
+                <fullName>Currently Playing</fullName>
+                <default>false</default>
+                <label>Currently Playing</label>
+            </value>
+            <value>
+                <fullName>Abandoned</fullName>
+                <default>false</default>
+                <label>Abandoned</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

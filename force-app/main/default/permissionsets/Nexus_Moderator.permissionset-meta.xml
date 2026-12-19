@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Nexus_Moderate_Content</name>
+    </customPermissions>
+    <description>Supplement Nexus User with authorization for controlled moderation actions. Does not grant direct access to other members’ records or hidden content.</description>
+    <label>Nexus Moderator</label>
+</PermissionSet>

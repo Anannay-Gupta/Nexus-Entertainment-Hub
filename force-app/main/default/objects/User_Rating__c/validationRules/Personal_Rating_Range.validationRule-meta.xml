@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Personal_Rating_Range</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(Rating__c < 1, Rating__c > 10)]]></errorConditionFormula>
+    <errorDisplayField>Rating__c</errorDisplayField>
+    <errorMessage>Enter a personal rating between 1.0 and 10.0 inclusive.</errorMessage>
+</ValidationRule>

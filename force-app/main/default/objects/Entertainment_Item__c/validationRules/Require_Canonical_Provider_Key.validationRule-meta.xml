@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Canonical_Provider_Key</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    ISBLANK(Provider_Record_Key__c),
+    LEN(Provider_Record_Key__c) <> LEN(UPPER(TEXT(External_Provider__c)) & ":" & UPPER(TRIM(Resource_Type__c)) & ":" & External_Provider_ID__c),
+    NOT(CONTAINS(Provider_Record_Key__c, UPPER(TEXT(External_Provider__c)) & ":" & UPPER(TRIM(Resource_Type__c)) & ":" & External_Provider_ID__c))
+)]]></errorConditionFormula>
+    <errorMessage>Supply the provider key as PROVIDER:TYPE:nativeID, preserving the exact case of the native ID.</errorMessage>
+</ValidationRule>

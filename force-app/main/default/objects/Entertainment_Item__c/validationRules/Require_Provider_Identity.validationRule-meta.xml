@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Provider_Identity</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    ISBLANK(TEXT(External_Provider__c)),
+    ISBLANK(TRIM(Resource_Type__c)),
+    ISBLANK(TRIM(External_Provider_ID__c)),
+    CONTAINS(Resource_Type__c, ":"),
+    CONTAINS(External_Provider_ID__c, ":"),
+    LEN(UPPER(TEXT(External_Provider__c)) & ":" & UPPER(TRIM(Resource_Type__c)) & ":" & External_Provider_ID__c) > 150
+)]]></errorConditionFormula>
+    <errorMessage>Provide a source, resource type and native ID. Avoid colons in the components and keep the complete key within 150 characters.</errorMessage>
+</ValidationRule>

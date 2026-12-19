@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Entertainment_Item__c</fullName>
+    <description>Parent catalogue item.</description>
+    <inlineHelpText>Choose the title being classified.</inlineHelpText>
+    <label>Entertainment Item</label>
+    <referenceTo>Entertainment_Item__c</referenceTo>
+    <relationshipLabel>Genre Assignments</relationshipLabel>
+    <relationshipName>Genre_Assignments</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

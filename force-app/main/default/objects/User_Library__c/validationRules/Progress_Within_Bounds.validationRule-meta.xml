@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Progress_Within_Bounds</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    Progress_Current__c < 0,
+    Progress_Total__c < 0,
+    AND(
+        NOT(ISBLANK(Progress_Total__c)),
+        Progress_Current__c > Progress_Total__c
+    )
+)]]></errorConditionFormula>
+    <errorMessage>Progress must be nonnegative and cannot exceed the total. Leave an unknown total blank.</errorMessage>
+</ValidationRule>

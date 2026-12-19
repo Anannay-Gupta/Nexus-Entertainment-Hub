@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manga_Progress_In_Chapters</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    ISPICKVAL(Entertainment_Item__r.Category__c, "Manga"),
+    OR(
+        NOT(ISBLANK(Progress_Current__c)),
+        NOT(ISBLANK(Progress_Total__c)),
+        NOT(ISBLANK(TEXT(Progress_Unit__c)))
+    ),
+    NOT(ISPICKVAL(Progress_Unit__c, "Chapter"))
+)]]></errorConditionFormula>
+    <errorDisplayField>Progress_Unit__c</errorDisplayField>
+    <errorMessage>Use Chapter for manga progress. Record volumes in the separate volume fields.</errorMessage>
+</ValidationRule>

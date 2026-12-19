@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volumes_Read__c</fullName>
+    <description>Manga only. Nonnegative and at most the known volume total.</description>
+    <inlineHelpText>Enter completed manga volumes independently of chapters.</inlineHelpText>
+    <label>Volumes Read</label>
+    <precision>8</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

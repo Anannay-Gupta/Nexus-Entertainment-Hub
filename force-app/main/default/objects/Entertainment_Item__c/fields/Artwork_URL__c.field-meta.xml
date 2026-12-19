@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Artwork_URL__c</fullName>
+    <description>Artwork reference; storage/display rights must be checked.</description>
+    <inlineHelpText>Provide a permitted artwork link, subject to provider terms.</inlineHelpText>
+    <label>Artwork URL</label>
+    <type>Url</type>
+</CustomField>

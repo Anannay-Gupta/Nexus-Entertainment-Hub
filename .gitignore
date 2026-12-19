@@ -1,0 +1,20 @@
+# Salesforce CLI state and local credentials
+.sf/
+.sfdx/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.sfdxAuthUrl
+
+# Local editors, temporary files and build outputs
+.vscode/
+.idea/
+~$*
+*.log
+node_modules/
+coverage/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rating__c</fullName>
+    <description>Personal score from 1.0 to 10.0; validate range.</description>
+    <inlineHelpText>Enter a score from 1.0 to 10.0 with at most one decimal place.</inlineHelpText>
+    <label>Rating</label>
+    <precision>3</precision>
+    <required>true</required>
+    <scale>1</scale>
+    <type>Number</type>
+</CustomField>
