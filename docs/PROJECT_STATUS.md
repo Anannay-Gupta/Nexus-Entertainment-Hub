@@ -1,6 +1,10 @@
 # Project status
 
-**Phase 1E.1 passed check-only validation on NexusDev. No deployment.**
+**Phase 1E.1 deployed to NexusDev on 20 December 2026 (Asia/Kolkata).**
+
+Local Git checkpoint `phase-1e.1-pre-deploy` points to `c1ca49cfe73e26a852ff3d179f9344bba198fe8d`. Deployment `0Afaj00000vsuh7CAA` succeeded with checkOnly false, 93 of 93 components and zero errors. The API 65.0 deployment used force-app/main/default and RunLocalTests. Salesforce reported zero tests.
+
+The deployment report confirmed seven objects, 57 fields, 22 validation rules, three permission sets and four custom permissions. Read-only queries confirmed the object and permission set names in NexusDev. No permission assignments or test data were created. Runtime ownership, key population and cross-user access still require implementation or verification.
 
 The [validation report](PHASE_1E_VALIDATION.md) records the corrected source check 0Afaj00000vsOm6CAE. All 93 components passed with zero errors and zero Apex tests. Runtime access and trusted key generation remain outstanding.
 
