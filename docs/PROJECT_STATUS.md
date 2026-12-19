@@ -1,6 +1,10 @@
 # Project status
 
-**Foundation runtime tests completed in NexusDev. Phase 2 is paused for review.**
+**Phase 1F implemented locally and validated in check-only mode. Awaiting review. Phase 2 has not started.**
+
+The [Phase 1F report](PHASE_1F.md) records the architecture, file inventory, permissions, security boundaries and remaining live checks. Local pre-implementation checkpoint `phase-1f-start` is commit `384d720`. NexusDev job `0Afaj00000vsUoICAU` validated 111 components and passed all 14 Apex tests, including 251-row operations. Production classes covered 179/184 lines and triggers covered 7/7. No Phase 1F deployment, live assignments, integrations or UI changes were made.
+
+## Earlier deployed baseline
 
 The connected System Administrator now has Nexus_User and Nexus_Admin. The [runtime report](FOUNDATION_RUNTIME.md) covers the 56 checks with temporary access and the separate baseline checks. All temporary access and active test records were removed. Trusted writes and non-admin access testing are still needed.
 
