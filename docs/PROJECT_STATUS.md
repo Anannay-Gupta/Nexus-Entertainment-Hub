@@ -1,6 +1,10 @@
 # Project status
 
-**Phase 1E.1 deployed to NexusDev on 20 December 2026 (Asia/Kolkata).**
+**Foundation runtime tests completed in NexusDev. Phase 2 is paused for review.**
+
+The connected System Administrator now has Nexus_User and Nexus_Admin. The [runtime report](FOUNDATION_RUNTIME.md) covers the 56 checks with temporary access and the separate baseline checks. All temporary access and active test records were removed. Trusted writes and non-admin access testing are still needed.
+
+## Phase 1E.1 deployment · 20 December 2026 (Asia/Kolkata)
 
 Local Git checkpoint `phase-1e.1-pre-deploy` points to `c1ca49cfe73e26a852ff3d179f9344bba198fe8d`. Deployment `0Afaj00000vsuh7CAA` succeeded with checkOnly false, 93 of 93 components and zero errors. The API 65.0 deployment used force-app/main/default and RunLocalTests. Salesforce reported zero tests.
 
