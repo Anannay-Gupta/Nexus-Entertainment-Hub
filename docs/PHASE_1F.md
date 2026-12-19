@@ -1,10 +1,10 @@
 # Phase 1F · Foundation automation and test evidence
 
-**Review status** — Local implementation. Salesforce validated a temporary copy of the source in NexusDev. Nothing from Phase 1F has been deployed. The live org remains at Phase 1E.1. The [earlier runtime evidence](FOUNDATION_RUNTIME.md) describes the deployed behavior.
+**Release status** — NexusDev deployment `0Afaj00000vsuSdCAI` succeeded after check-only validation. The deployment report confirmed 111 components, 14 passing tests and zero errors. Read-back confirmed every class and trigger active and valid and both expected service grants. The [earlier runtime evidence](FOUNDATION_RUNTIME.md) describes the previous Phase 1E.1 baseline.
 
 ## Baseline and scope
 
-Local annotated tag `phase-1f-start` points to `384d7206f28ef62ca20f54241540a3d85aeb85f0`. This commit preserves the runtime evidence and pre-implementation status. The implementation is a working-tree change after that checkpoint. No push was performed.
+GitHub tag `phase-1f-start` points to `384d7206f28ef62ca20f54241540a3d85aeb85f0`. This commit preserves the runtime evidence and pre-implementation status. The validated implementation was pushed and verified at tag `phase-1f-pre-deploy`, commit `c79bd790358a51caae9361a7d015a2c86d4e85b6`, before deployment.
 
 References are [SRS v1.4](Nexus_SRS_v1.4.md) §§4, 7, 9–11, [Data Model v1.2.1](Nexus_Data_Model_v1.2.1.md) §§4.1–4.7, 6–7 and the [security design](SECURITY_DESIGN.md). API 65.0 matches the existing project. No new object, field, grant on protected fields, validation rule, role, configuration, integration or UI was introduced.
 
@@ -37,7 +37,7 @@ Only NexusLibraryPrivacyService and NexusProfileService were added to Nexus_User
 - **Private details.** readDetails and saveDetails enforce membership, object access, record sharing and OwnerId = User__c = caller. The ownership query locks the row. Explicit system-mode access to only Personal_Notes__c and Tags__c is the deliberate exception to missing field permissions. The response contains only notes and tags. A missing or foreign row produces the same denial. Writes replace both values.
 - **Genre selection.** selectGenres operates only on the caller's own profile. Validate object type, existence and user-mode visibility. Deduplicate and store selected IDs as comma-separated values in the existing protected long-text field. Empty input clears selections. Raw IDs never appear in public results.
 - **Public projection.** publicSelections accepts a Nexus handle. A private inner reader crosses record sharing only for an active owner-consistent profile and matching Public library rows with both favourite flags. It returns genre labels and titles only. Catalogue lookups run in user mode and inactive or unknown profiles return empty lists. Direct favourite edits remain subject to the existing validation rule. The service does not publish personal favourites implicitly.
-- **Deployment boundaries.** No live user has these new methods yet. Client-side behavior and live user grants remain untested. Large public favourite lists are currently read in one request. Assess pagination before large-scale use. Changes to parent categories, concurrent duplicate races and administrative bypasses need separate operational testing. Sharing and any future elevated system code must not expose raw records. No automation here implements history, deletion workflows, moderation, social feeds or provider access.
+- **Deployment boundaries.** Service grants were verified, but live restricted-user behavior remains untested. Large public favourite lists are currently read in one request. Assess pagination before large-scale use. Changes to parent categories, concurrent duplicate races and administrative bypasses need separate operational testing. Sharing and any future elevated system code must not expose raw records. No automation here implements history, deletion workflows, moderation, social feeds or provider access.
 
 ## Salesforce test results
 
