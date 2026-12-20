@@ -1,8 +1,14 @@
 # Project status
 
-**Phase 2B.5 passed check-only validation on 20 December 2026. No deployment. Phase 2C has not started.**
+**Phase 2B is closed. Phase 2B.6 completed in NexusDev on 20 December 2026. Phase 2C has not started and requires separate approval.**
 
-The [B24-01 correction](PHASE_2B5_HARDENING.md) blocks acquiring or replacing a nonblank digest on Released requests while permitting retention, clearing and Settled-root backoff. The [one-rule package](../manifest/phase-2b5.xml) passed job 0Afaj00000vy41VCAQ with 14 regression tests. Expanded check-only job 0Afaj00000vy4KrCAI passed 15 diagnostics and the same 14 regressions. Cleanup verified. The finding remains open in the deployed org pending a separately authorized deployment and live verification.
+[Live verification](PHASE_2B6_RUNTIME.md) closed B24-01. Digest protection, simulated retry backoff, reservation generations and 14 regression methods passed. All five fixtures and temporary access were removed. Atomic handoff and concurrent quota enforcement remain unverified.
+
+**Phase 2B.5 deployed and verified in NexusDev on 20 December 2026. Phase 2C has not started.**
+
+Verified [GitHub checkpoint 6a25b24](https://github.com/Anannay-Gupta/Nexus-Entertainment-Hub/commit/6a25b243b3cdd8e255bf80b0108983a4dfc11e32) on main before quick deployment 0Afaj00000vy541CAA. Salesforce applied one rule at 12:19:57 UTC with zero errors, reusing the validation tests. Readback confirmed all 14 request rules active with matching formulas and messages. The new rule targets In_Flight_Key__c. Providers remain disabled, the pilot worker is inactive and no diagnostic class or operational records remain.
+
+The [B24-01 correction](PHASE_2B5_HARDENING.md) blocks acquiring or replacing a nonblank digest on Released requests while permitting retention, clearing and Settled-root backoff. The [one-rule package](../manifest/phase-2b5.xml) passed job 0Afaj00000vy41VCAQ with 14 regression tests. Expanded check-only job 0Afaj00000vy4KrCAI passed 15 diagnostics and the same 14 regressions. Post-deployment verification covered metadata only. No live record writes were performed.
 
 The [runtime report](PHASE_2B4_RUNTIME.md) records all 20 rule probes, 36 state pairs, two reservation generations, sequential quota checks and 14 passing regression methods. B24-01 concerns an unused digest accepted on a released row. All 41 synthetic records and temporary field access were removed. Phase 1 assignments are unchanged. No permanent fix was applied or concurrency certification attempted.
 
