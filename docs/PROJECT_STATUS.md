@@ -1,6 +1,8 @@
 # Project status
 
-**Phase 1F deployed and verified in NexusDev on 20 December 2026 (Asia/Kolkata). Phase 2 has not started.**
+**Phase 1F live member testing completed in NexusDev. Phase 2 has not started.**
+
+The [two-account runtime report](PHASE_1F_LIVE_MEMBERS.md) records the actual users, grants, results, limitations and cleanup. Both restricted accounts were deactivated and all synthetic records removed. Seven approved name-only All views remain in NexusDev and local source. Temporary reporting, probe, assignments and test views were removed.
 
 GitHub tag `phase-1f-pre-deploy` preserves commit `c79bd790358a51caae9361a7d015a2c86d4e85b6`. Deployment `0Afaj00000vsuSdCAI` succeeded with checkOnly false. All 111 components deployed and all 14 local Apex tests passed, including the 251-row bulk test. Production classes covered 179/184 lines and triggers covered 7/7.
 
