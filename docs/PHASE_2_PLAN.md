@@ -1,6 +1,6 @@
 # Phase 2 discovery and provider integrations
 
-**Planning checkpoint.** [Final integration contracts](PHASE_2A_CONTRACTS.md) control the design. Phase 2B remains unstarted.
+**Local schema checkpoint.** [Final integration contracts](PHASE_2A_CONTRACTS.md) control the design. See [Phase 2B](PHASE_2B.md) for the offline inventory and remaining checks.
 
 Baseline [SRS v1.4](Nexus_SRS_v1.4.md) §§4.1, 5–6, 8 and acceptance tests, [Data Model v1.2](Nexus_Data_Model_v1.2.md) §§4.2–4.4, 4.21–4.23, 8 and settings appendix, [provider controls](API_PROVIDER_LIMITS.md) and [Phase 1F evidence](PHASE_1F_LIVE_MEMBERS.md). Preserve the [v1.2.1 ownership correction](Nexus_Data_Model_v1.2.1.md) already implemented. Keep the 24-object design. No live provider or org work is authorized by this plan.
 

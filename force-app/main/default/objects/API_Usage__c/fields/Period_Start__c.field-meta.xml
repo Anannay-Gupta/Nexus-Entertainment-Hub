@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Period_Start__c</fullName>
+    <description>Calendar label for a fixed period. Stable pacing and circuit rows do not reset with a billing month.</description>
+    <label>Period Start</label>
+    <type>Date</type>
+</CustomField>

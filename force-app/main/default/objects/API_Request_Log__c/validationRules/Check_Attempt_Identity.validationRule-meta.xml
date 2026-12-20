@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Attempt_Identity</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[IF(Is_Cache_Hit__c,
+    OR(NOT(ISBLANK(Attempt_Number__c)), NOT(ISBLANK(Attempt_Key__c)), NOT(ISBLANK(Job_Key__c)),
+       NOT(ISBLANK(In_Flight_Key__c)), NOT(ISBLANK(Reserved_At__c)), NOT(ISBLANK(Lease_Until__c)),
+       NOT(ISBLANK(Sent_At__c)), NOT(ISBLANK(TEXT(State__c)))),
+    OR(ISBLANK(Attempt_Number__c), Attempt_Number__c < 1, Attempt_Number__c > 3,
+       ISBLANK(Attempt_Key__c), ISBLANK(TEXT(State__c)),
+       AND(Attempt_Number__c > 1, NOT(ISBLANK(In_Flight_Key__c))))
+)]]></errorConditionFormula>
+    <errorMessage>Cache hits cannot hold attempt state. Other rows need a keyed attempt from 1 to 3. Only the first may hold the active digest.</errorMessage>
+</ValidationRule>

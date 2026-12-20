@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Match_Period_To_Scope</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    ISPICKVAL(Scope_Type__c, "User Daily") <> ISPICKVAL(Period_Type__c, "Daily"),
+    OR(ISPICKVAL(Scope_Type__c, "User Monthly"), ISPICKVAL(Scope_Type__c, "Provider Monthly")) <> ISPICKVAL(Period_Type__c, "Monthly")
+)]]></errorConditionFormula>
+    <errorMessage>Use daily or monthly periods for the matching quota and rolling periods for pacing and circuits.</errorMessage>
+</ValidationRule>

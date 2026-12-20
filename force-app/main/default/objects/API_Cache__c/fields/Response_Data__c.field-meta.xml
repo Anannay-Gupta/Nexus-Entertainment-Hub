@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Response_Data__c</fullName>
+    <description>Versioned permitted projection or private binding. Never store raw payloads, secrets or reusable bearer handles.</description>
+    <label>Response Data</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

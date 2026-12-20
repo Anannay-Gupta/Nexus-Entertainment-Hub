@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User_Day_Key__c</fullName>
+    <description>Frozen global user daily usage key for the first interactive send.</description>
+    <label>User Day Key</label>
+    <length>180</length>
+    <type>Text</type>
+</CustomField>

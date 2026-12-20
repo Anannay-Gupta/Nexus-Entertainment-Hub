@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Per_User_Monthly_Limit__c</fullName>
+    <description>First interactive sends per user across all providers per UTC month.</description>
+    <label>Per User Monthly Limit</label>
+    <precision>9</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cache_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Namespaced canonical digest or opaque handle fingerprint. Never include clear search text.</description>
+    <externalId>true</externalId>
+    <label>Cache Key</label>
+    <length>255</length>
+    <required>true</required>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

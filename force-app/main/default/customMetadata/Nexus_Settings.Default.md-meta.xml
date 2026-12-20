@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Follow_Cooldown_Hours__c</field>
+        <value xsi:type="xsd:double">48</value>
+    </values>
+    <values>
+        <field>Per_User_Daily_Limit__c</field>
+        <value xsi:type="xsd:double">100</value>
+    </values>
+    <values>
+        <field>Per_User_Monthly_Limit__c</field>
+        <value xsi:type="xsd:double">1000</value>
+    </values>
+    <values>
+        <field>Shared_Watchlist_Participant_Limit__c</field>
+        <value xsi:type="xsd:double">5</value>
+    </values>
+    <values>
+        <field>Community_Minimum__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+    <values>
+        <field>Lease_Duration_Seconds__c</field>
+        <value xsi:type="xsd:double">300</value>
+    </values>
+    <values>
+        <field>User_Quota_Timezone__c</field>
+        <value xsi:type="xsd:string">UTC</value>
+    </values>
+    <values>
+        <field>Search_Min_Length__c</field>
+        <value xsi:type="xsd:double">2</value>
+    </values>
+    <values>
+        <field>Search_Max_Length__c</field>
+        <value xsi:type="xsd:double">100</value>
+    </values>
+    <values>
+        <field>Search_Debounce_Ms__c</field>
+        <value xsi:type="xsd:double">350</value>
+    </values>
+    <values>
+        <field>Page_Size_Limit__c</field>
+        <value xsi:type="xsd:double">20</value>
+    </values>
+    <values>
+        <field>Pending_Group_Limit__c</field>
+        <value xsi:type="xsd:double">5</value>
+    </values>
+    <values>
+        <field>Waiting_Expiry_Seconds__c</field>
+        <value xsi:type="xsd:double">600</value>
+    </values>
+    <values>
+        <field>Receipt_Window_Seconds__c</field>
+        <value xsi:type="xsd:double">600</value>
+    </values>
+    <values>
+        <field>Diagnostic_Retention_Days__c</field>
+        <value xsi:type="xsd:double">30</value>
+    </values>
+    <values>
+        <field>Usage_Retention_Days__c</field>
+        <value xsi:type="xsd:double">90</value>
+    </values>
+</CustomMetadata>

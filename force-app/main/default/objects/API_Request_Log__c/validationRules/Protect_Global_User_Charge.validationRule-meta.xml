@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Protect_Global_User_Charge</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    OR(Is_Cache_Hit__c, ISBLANK(Initiated_By__c), Attempt_Number__c > 1),
+    OR(NOT(ISBLANK(User_Day_Key__c)), NOT(ISBLANK(User_Month_Key__c)))
+)]]></errorConditionFormula>
+    <errorMessage>Only the first interactive attempt may reserve user capacity.</errorMessage>
+</ValidationRule>

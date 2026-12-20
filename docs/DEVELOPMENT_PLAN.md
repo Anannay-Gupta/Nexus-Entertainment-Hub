@@ -18,7 +18,7 @@ Cover Data Model §§4.1–4.7. Start with profiles, catalogue and genres, then 
 
 ## 2 · Connect discovery providers
 
-Follow the [subphase plan](PHASE_2_PLAN.md) and [final integration contracts](PHASE_2A_CONTRACTS.md). The [temporary pilot](PHASE_2A2_RESULTS.md) verified the worker handoff. Validate remaining controls under §8 before enabling their respective paths. Phase 2B needs separate approval.
+Follow the [subphase plan](PHASE_2_PLAN.md) and [final integration contracts](PHASE_2A_CONTRACTS.md). The [temporary pilot](PHASE_2A2_RESULTS.md) verified the worker handoff. [Phase 2B](PHASE_2B.md) covers local metadata only. Validate remaining controls under §8 before enabling their respective paths.
 
 Cover SRS §§4.1, 5–6 and Data Model §§4.21–4.23. Establish usage counters, diagnostics and cache before enabling adapters. Review provider terms individually. Start with mocked search and details, then normalize permitted results into the catalogue.
 

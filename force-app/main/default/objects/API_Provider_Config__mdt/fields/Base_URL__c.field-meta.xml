@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Base_URL__c</fullName>
+    <description>Reviewed HTTPS origin and base path only. No query parameters, keys or credentials.</description>
+    <label>Base URL</label>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>

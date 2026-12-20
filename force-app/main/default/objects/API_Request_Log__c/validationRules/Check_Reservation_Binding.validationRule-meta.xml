@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Reservation_Binding</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    OR(ISPICKVAL(State__c, "Reserved"), ISPICKVAL(State__c, "Dispatching")),
+    OR(ISBLANK(Reserved_At__c), ISBLANK(Lease_Until__c), Lease_Until__c <= Reserved_At__c,
+       ISBLANK(Provider_Month_Key__c),
+       AND(ISPICKVAL(State__c, "Dispatching"), ISBLANK(Job_Key__c)),
+       AND(Attempt_Number__c = 1, NOT(ISBLANK(Initiated_By__c)),
+           OR(ISBLANK(User_Day_Key__c), ISBLANK(User_Month_Key__c))))
+)]]></errorConditionFormula>
+    <errorMessage>Provide a valid lease, applicable usage keys and a job ID for dispatch.</errorMessage>
+</ValidationRule>

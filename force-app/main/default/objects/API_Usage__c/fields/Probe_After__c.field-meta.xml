@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Probe_After__c</fullName>
+    <description>Earliest allowed recovery probe. Acquire the slot under lock.</description>
+    <label>Probe After</label>
+    <type>DateTime</type>
+</CustomField>

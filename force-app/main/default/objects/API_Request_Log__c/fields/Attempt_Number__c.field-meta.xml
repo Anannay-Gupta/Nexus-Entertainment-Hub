@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Attempt_Number__c</fullName>
+    <description>First attempt is 1. Automatic retries are 2 and 3. No attempt for a cache hit.</description>
+    <label>Attempt Number</label>
+    <precision>1</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

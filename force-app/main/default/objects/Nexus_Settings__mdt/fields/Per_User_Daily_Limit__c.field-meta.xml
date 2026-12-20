@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Per_User_Daily_Limit__c</fullName>
+    <description>First interactive sends per user across all providers per UTC day.</description>
+    <label>Per User Daily Limit</label>
+    <precision>9</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scope_Type__c</fullName>
+    <description>User counters span all providers. Pacing is shared while circuit state is operation specific.</description>
+    <label>Scope Type</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>User Daily</fullName>
+                <default>false</default>
+                <label>User Daily</label>
+            </value>
+            <value>
+                <fullName>User Monthly</fullName>
+                <default>false</default>
+                <label>User Monthly</label>
+            </value>
+            <value>
+                <fullName>Provider Monthly</fullName>
+                <default>false</default>
+                <label>Provider Monthly</label>
+            </value>
+            <value>
+                <fullName>Provider Pacing</fullName>
+                <default>false</default>
+                <label>Provider Pacing</label>
+            </value>
+            <value>
+                <fullName>Operation Circuit</fullName>
+                <default>false</default>
+                <label>Operation Circuit</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

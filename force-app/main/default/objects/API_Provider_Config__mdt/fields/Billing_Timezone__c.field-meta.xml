@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Billing_Timezone__c</fullName>
+    <description>Independently verified billing timezone.</description>
+    <label>Billing Timezone</label>
+    <length>64</length>
+    <type>Text</type>
+</CustomField>

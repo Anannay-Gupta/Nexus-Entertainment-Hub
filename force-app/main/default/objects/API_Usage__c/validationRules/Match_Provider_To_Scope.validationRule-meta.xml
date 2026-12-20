@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Match_Provider_To_Scope</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    ISPICKVAL(Scope_Type__c, "User Daily"),
+    ISPICKVAL(Scope_Type__c, "User Monthly")
+) <> ISBLANK(TEXT(Provider__c))]]></errorConditionFormula>
+    <errorMessage>Leave provider blank for global user quotas and supply it for provider or operation scopes.</errorMessage>
+</ValidationRule>

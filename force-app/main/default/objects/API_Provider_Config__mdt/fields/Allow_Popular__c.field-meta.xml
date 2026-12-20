@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allow_Popular__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Permit popular discovery independently of trending.</description>
+    <label>Allow Popular</label>
+    <type>Checkbox</type>
+</CustomField>

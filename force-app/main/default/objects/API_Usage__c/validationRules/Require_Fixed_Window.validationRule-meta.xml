@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Fixed_Window</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    NOT(ISPICKVAL(Period_Type__c, "Rolling")),
+    OR(ISBLANK(Period_Start__c), ISBLANK(Window_Start_UTC__c), ISBLANK(Window_End_UTC__c),
+        Window_End_UTC__c <= Window_Start_UTC__c)
+)]]></errorConditionFormula>
+    <errorMessage>Enter a period date and ordered UTC boundaries for fixed quotas.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Initiated_By__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Original interactive member. Blank only for trusted scheduled work.</description>
+    <label>Initiated By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Nexus Initiated API Requests</relationshipLabel>
+    <relationshipName>Nexus_Initiated_API_Requests</relationshipName>
+    <type>Lookup</type>
+</CustomField>

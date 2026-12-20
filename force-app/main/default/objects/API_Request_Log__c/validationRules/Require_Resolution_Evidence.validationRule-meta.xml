@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Resolution_Evidence</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    OR(NOT(ISBLANK(TEXT(Resolution__c))), NOT(ISBLANK(Resolved_By__c)), NOT(ISBLANK(Resolved_At__c)), NOT(ISBLANK(Evidence_Ref__c))),
+    OR(ISBLANK(TEXT(Resolution__c)), ISBLANK(Resolved_By__c), ISBLANK(Resolved_At__c), ISBLANK(Evidence_Ref__c))
+)]]></errorConditionFormula>
+    <errorMessage>Record the delivery decision, responsible steward, timestamp and evidence reference together.</errorMessage>
+</ValidationRule>

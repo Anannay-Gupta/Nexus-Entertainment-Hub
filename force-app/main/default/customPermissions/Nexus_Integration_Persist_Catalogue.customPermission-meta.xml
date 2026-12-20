@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Identifies trusted automated catalogue persistence only. Requires a verified worker, job binding and scoped operation. Grants no human catalogue administration.</description>
+    <isLicensed>false</isLicensed>
+    <label>Nexus Integration Persist Catalogue</label>
+</CustomPermission>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>In_Flight_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Unique active digest on the root only. Hold through retries and uncertain delivery.</description>
+    <label>In Flight Key</label>
+    <length>64</length>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

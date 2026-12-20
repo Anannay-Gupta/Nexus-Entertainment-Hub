@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nonnegative_Counters</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(ISBLANK(Request_Count__c), ISBLANK(Reserved_Count__c), Request_Count__c < 0, Reserved_Count__c < 0, Failure_Streak__c < 0)]]></errorConditionFormula>
+    <errorMessage>Committed and reserved counts are required. Counts and failure streaks cannot be negative.</errorMessage>
+</ValidationRule>

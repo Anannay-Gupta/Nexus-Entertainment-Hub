@@ -1,8 +1,8 @@
 # Project status
 
-**Phase 2A integration contracts finalized. Phase 2B has not started.**
+**Phase 2B.1 check-only validation passed in NexusDev on 20 December 2026. No deployment or Phase 2C work.**
 
-The [final contract](PHASE_2A_CONTRACTS.md) consolidates A–F and the [pilot results](PHASE_2A2_RESULTS.md). Temporary resources were removed. Outstanding tests and route-specific conditions are listed in §8. No further implementation or deployment is authorized.
+The [validation report](PHASE_2B1_VALIDATION.md) records the initial LongTextArea error and the local replacement of its required flag with a validation rule. Check-only job `0Afaj00000vwAuGCAU` accepted 118 components and passed all 14 existing Apex tests. All providers remain disabled. Runtime access and data enforcement on the permanent schema remain unverified.
 
 The [two-account runtime report](PHASE_1F_LIVE_MEMBERS.md) records the actual users, grants, results, limitations and cleanup. Both restricted accounts were deactivated and all synthetic records removed. Seven approved name-only All views remain in NexusDev and local source. Temporary reporting, probe, assignments and test views were removed.
 
