@@ -1,6 +1,12 @@
 # Project status
 
-**Phase 2B.3 hardening passed check-only validation on 20 December 2026. No deployment. Phase 2C has not started.**
+**Phase 2B.5 passed check-only validation on 20 December 2026. No deployment. Phase 2C has not started.**
+
+The [B24-01 correction](PHASE_2B5_HARDENING.md) blocks acquiring or replacing a nonblank digest on Released requests while permitting retention, clearing and Settled-root backoff. The [one-rule package](../manifest/phase-2b5.xml) passed job 0Afaj00000vy41VCAQ with 14 regression tests. Expanded check-only job 0Afaj00000vy4KrCAI passed 15 diagnostics and the same 14 regressions. Cleanup verified. The finding remains open in the deployed org pending a separately authorized deployment and live verification.
+
+The [runtime report](PHASE_2B4_RUNTIME.md) records all 20 rule probes, 36 state pairs, two reservation generations, sequential quota checks and 14 passing regression methods. B24-01 concerns an unused digest accepted on a released row. All 41 synthetic records and temporary field access were removed. Phase 1 assignments are unchanged. No permanent fix was applied or concurrency certification attempted.
+
+Verified [GitHub checkpoint 7bfa0ce](https://github.com/Anannay-Gupta/Nexus-Entertainment-Hub/commit/7bfa0ce4e5dff6af3ca3385ca223a2b5e92fa89d) on main before quick deployment 0Afaj00000vy09BCAQ. Salesforce completed all 11 components at 11:59:54 UTC with checkOnly false and zero errors. The job reused validation results. Retrieval 09Saj00000x1J9uEAE matched all ten active formulas and messages and all seven restricted release reasons. Providers remain disabled. The temporary test class is absent. Verification covered deployed metadata only.
 
 The [hardening report](PHASE_2B3_HARDENING.md) defines the lifecycle matrix, row-level quota checks, future trusted Apex controls and administrative removal procedure. Check-only job 0Afaj00000vxywzCAA passed 25 tests including 11 temporary probes. The [exact delta](../manifest/phase-2b3.xml) passed job 0Afaj00000vxzBVCAY with all 14 existing tests. Atomic capacity enforcement, evidence verification and automated archival remain unimplemented. The platform administrator retains deletion authority.
 

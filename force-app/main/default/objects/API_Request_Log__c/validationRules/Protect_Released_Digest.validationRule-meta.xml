@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Protect_Released_Digest</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    ISPICKVAL(State__c, "Released"),
+    ISCHANGED(In_Flight_Key__c),
+    NOT(ISBLANK(In_Flight_Key__c))
+)]]></errorConditionFormula>
+    <errorDisplayField>In_Flight_Key__c</errorDisplayField>
+    <errorMessage>A released request may retain or clear its in-flight digest, but cannot acquire or replace it.</errorMessage>
+</ValidationRule>
