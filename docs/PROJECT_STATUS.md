@@ -1,6 +1,8 @@
 # Project status
 
-**Phase 1F live member testing completed in NexusDev. Phase 2 has not started.**
+**Phase 2A integration contracts finalized. Phase 2B has not started.**
+
+The [final contract](PHASE_2A_CONTRACTS.md) consolidates A–F and the [pilot results](PHASE_2A2_RESULTS.md). Temporary resources were removed. Outstanding tests and route-specific conditions are listed in §8. No further implementation or deployment is authorized.
 
 The [two-account runtime report](PHASE_1F_LIVE_MEMBERS.md) records the actual users, grants, results, limitations and cleanup. Both restricted accounts were deactivated and all synthetic records removed. Seven approved name-only All views remain in NexusDev and local source. Temporary reporting, probe, assignments and test views were removed.
 
