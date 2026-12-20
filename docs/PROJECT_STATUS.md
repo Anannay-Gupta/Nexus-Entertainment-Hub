@@ -1,6 +1,12 @@
 # Project status
 
-**Phase 2B.1 check-only validation passed in NexusDev on 20 December 2026. No deployment or Phase 2C work.**
+**Phase 2B.3 hardening passed check-only validation on 20 December 2026. No deployment. Phase 2C has not started.**
+
+The [hardening report](PHASE_2B3_HARDENING.md) defines the lifecycle matrix, row-level quota checks, future trusted Apex controls and administrative removal procedure. Check-only job 0Afaj00000vxywzCAA passed 25 tests including 11 temporary probes. The [exact delta](../manifest/phase-2b3.xml) passed job 0Afaj00000vxzBVCAY with all 14 existing tests. Atomic capacity enforcement, evidence verification and automated archival remain unimplemented. The platform administrator retains deletion authority.
+
+The [runtime report](PHASE_2B2_RUNTIME.md) records 13 diagnostic and 14 regression tests, direct administrator REST checks, configuration comparisons and verified cleanup. Privileged writes exposed missing lifecycle, evidence and quota controls. The platform administrator could delete a synthetic request. Ordinary Nexus roles had no direct operational CRUD. Review these findings before authorizing changes.
+
+GitHub checkpoint [191a742](https://github.com/Anannay-Gupta/Nexus-Entertainment-Hub/commit/191a742cc71ed3673c84ce773ed57ffe929fe159) was verified on main before deployment. Quick deployment 0Afaj00000vxvizCAA promoted the validated package at 11:34:07 UTC with checkOnly false, 118 components and zero errors. It reused the validation test results. Independent retrieval 09Saj00000x1Ni9EAE matched all 118 manifest members. Verified private defaults, active validation rules, configuration values and admin and worker grants. No assignments or provider activation. Subsequent effective access checks are recorded above.
 
 The [validation report](PHASE_2B1_VALIDATION.md) records the initial LongTextArea error and the local replacement of its required flag with a validation rule. Check-only job `0Afaj00000vwAuGCAU` accepted 118 components and passed all 14 existing Apex tests. All providers remain disabled. Runtime access and data enforcement on the permanent schema remain unverified.
 

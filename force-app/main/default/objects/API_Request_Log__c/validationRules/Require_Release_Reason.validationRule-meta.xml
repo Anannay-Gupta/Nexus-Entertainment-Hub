@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Release_Reason</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    ISPICKVAL(State__c, "Released") <> NOT(ISBLANK(TEXT(Release_Reason__c))),
+    ISPICKVAL(Release_Reason__c, "Reconciled Unsent") <> ISPICKVAL(Resolution__c, "Unsent")
+)]]></errorConditionFormula>
+    <errorMessage>Choose a reason only for Released work. Use Reconciled Unsent only with an Unsent determination.</errorMessage>
+</ValidationRule>

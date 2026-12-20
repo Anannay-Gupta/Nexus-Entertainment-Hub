@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_User_Quota_Total</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[OR(
+    AND(ISPICKVAL(Scope_Type__c, "User Daily"),
+        OR(ISBLANK($CustomMetadata.Nexus_Settings__mdt.Default.Per_User_Daily_Limit__c),
+           Request_Count__c + Reserved_Count__c > MIN(100, $CustomMetadata.Nexus_Settings__mdt.Default.Per_User_Daily_Limit__c))),
+    AND(ISPICKVAL(Scope_Type__c, "User Monthly"),
+        OR(ISBLANK($CustomMetadata.Nexus_Settings__mdt.Default.Per_User_Monthly_Limit__c),
+           Request_Count__c + Reserved_Count__c > $CustomMetadata.Nexus_Settings__mdt.Default.Per_User_Monthly_Limit__c))
+)]]></errorConditionFormula>
+    <errorMessage>Committed plus reserved usage exceeds the user quota or its configuration is missing.</errorMessage>
+</ValidationRule>

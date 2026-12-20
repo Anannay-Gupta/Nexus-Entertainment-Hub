@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Unreserved_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(
+    OR(Is_Cache_Hit__c, ISPICKVAL(State__c, "Waiting"),
+       AND(ISPICKVAL(State__c, "Released"), ISPICKVAL(PRIORVALUE(State__c), "Waiting"))),
+    OR(NOT(ISBLANK(Reserved_At__c)), NOT(ISBLANK(Lease_Until__c)),
+       NOT(ISBLANK(Provider_Month_Key__c)), NOT(ISBLANK(User_Day_Key__c)),
+       NOT(ISBLANK(User_Month_Key__c)), NOT(ISBLANK(Job_Key__c)))
+)]]></errorConditionFormula>
+    <errorMessage>Waiting work and cache hits cannot carry reservations, usage keys or job bindings.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enforce_State_Transitions</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[IF(ISNEW(),
+    NOT(OR(Is_Cache_Hit__c, ISPICKVAL(State__c, "Waiting"), ISPICKVAL(State__c, "Reserved"))),
+    OR(ISCHANGED(Is_Cache_Hit__c),
+        AND(ISCHANGED(State__c), NOT(OR(
+            AND(ISPICKVAL(PRIORVALUE(State__c), "Waiting"),
+                OR(ISPICKVAL(State__c, "Reserved"), ISPICKVAL(State__c, "Released"))),
+            AND(ISPICKVAL(PRIORVALUE(State__c), "Reserved"),
+                OR(ISPICKVAL(State__c, "Dispatching"), ISPICKVAL(State__c, "Released"))),
+            AND(ISPICKVAL(PRIORVALUE(State__c), "Dispatching"),
+                OR(ISPICKVAL(State__c, "Settled"), ISPICKVAL(State__c, "Unknown"), ISPICKVAL(State__c, "Released"))),
+            AND(ISPICKVAL(PRIORVALUE(State__c), "Unknown"),
+                OR(ISPICKVAL(State__c, "Settled"), ISPICKVAL(State__c, "Released")))
+        )))
+    )
+)]]></errorConditionFormula>
+    <errorMessage>Invalid attempt transition. Start in Waiting or Reserved. Never reopen terminal attempts or convert cache hits.</errorMessage>
+</ValidationRule>

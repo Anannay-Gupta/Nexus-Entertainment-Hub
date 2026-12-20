@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Dispatch_Window</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(ISPICKVAL(State__c, "Dispatching"), ISCHANGED(State__c),
+    OR(Lease_Until__c <= NOW(), NOT(REGEX(Job_Key__c, "707[a-zA-Z0-9]{15}")))
+)]]></errorConditionFormula>
+    <errorMessage>Dispatch requires an unexpired lease and an 18-character AsyncApexJob ID.</errorMessage>
+</ValidationRule>

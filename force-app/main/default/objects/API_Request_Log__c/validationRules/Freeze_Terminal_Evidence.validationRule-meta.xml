@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Freeze_Terminal_Evidence</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(NOT(ISNEW()), OR(ISPICKVAL(PRIORVALUE(State__c), "Settled"), ISPICKVAL(PRIORVALUE(State__c), "Released")),
+    OR(ISCHANGED(Sent_At__c), ISCHANGED(Settled_At__c), ISCHANGED(Release_Reason__c),
+       ISCHANGED(Resolution__c), ISCHANGED(Resolved_By__c), ISCHANGED(Resolved_At__c),
+       ISCHANGED(Evidence_Ref__c), ISCHANGED(HTTP_Status__c), ISCHANGED(Response_Time_Ms__c))
+)]]></errorConditionFormula>
+    <errorMessage>Terminal accounting and resolution evidence cannot be changed.</errorMessage>
+</ValidationRule>

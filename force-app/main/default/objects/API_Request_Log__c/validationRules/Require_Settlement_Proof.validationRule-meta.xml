@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Settlement_Proof</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[IF(ISPICKVAL(State__c, "Settled"),
+    OR(ISBLANK(Settled_At__c), ISBLANK(Job_Key__c), Settled_At__c < Reserved_At__c,
+       Settled_At__c > NOW(),
+       AND(ISBLANK(Sent_At__c), NOT(ISPICKVAL(Resolution__c, "Sent"))),
+       AND(NOT(ISBLANK(Sent_At__c)), OR(Sent_At__c < Reserved_At__c, Sent_At__c > Settled_At__c))),
+    OR(NOT(ISBLANK(Settled_At__c)), NOT(ISBLANK(Sent_At__c)))
+)]]></errorConditionFormula>
+    <errorMessage>Settlement requires a bound job, ordered timestamps and send evidence. Only reconciled sends may lack an exact send time.</errorMessage>
+</ValidationRule>

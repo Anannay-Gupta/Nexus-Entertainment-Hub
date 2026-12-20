@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Freeze_Attempt_Binding</fullName>
+    <active>true</active>
+    <errorConditionFormula><![CDATA[AND(NOT(ISNEW()), OR(
+    ISCHANGED(Initiated_By__c), ISCHANGED(Provider__c), ISCHANGED(Request_Type__c),
+    ISCHANGED(Attempt_Number__c), ISCHANGED(Attempt_Key__c), ISCHANGED(Logical_Request_Key__c),
+    ISCHANGED(Requested_At__c),
+    AND(NOT(ISPICKVAL(PRIORVALUE(State__c), "Waiting")),
+        OR(ISCHANGED(Reserved_At__c), ISCHANGED(Lease_Until__c),
+           ISCHANGED(Provider_Month_Key__c), ISCHANGED(User_Day_Key__c), ISCHANGED(User_Month_Key__c))),
+    AND(ISCHANGED(Job_Key__c),
+        NOT(AND(ISPICKVAL(PRIORVALUE(State__c), "Reserved"), ISPICKVAL(State__c, "Dispatching"))))
+))]]></errorConditionFormula>
+    <errorMessage>Attempt identity, reserved periods and the bound job cannot be rewritten.</errorMessage>
+</ValidationRule>
