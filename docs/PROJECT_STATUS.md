@@ -1,5 +1,15 @@
 # Project status
 
+**Phase 2C is closed. Phase 2D has not started and requires separate approval.**
+
+[Phase 2C.3 verification in NexusDev](PHASE_2C3_RUNTIME.md) on 21 December 2026 confirmed live disabled-route and invalid-reference checks, verified rollback and 25 passing installed test methods in job 707aj00001c57pU. Positive cache and receipt paths used isolated fixtures. Org-wide coverage was 96%. All five providers remained disabled and no synthetic records remained.
+
+**Phase 2C deployed and verified in NexusDev on 21 December 2026. Phase 2D has not started.**
+
+Verified [GitHub checkpoint 853cb7b](https://github.com/Anannay-Gupta/Nexus-Entertainment-Hub/commit/853cb7b53212f499b0a7d1d5d56e753482c3304f) on main before quick deployment 0Afaj00000w2cCgCAI using validation 0Afaj00000w2hvVCAQ. Salesforce applied all four classes at 18:46:59 UTC with zero errors. Tooling readback confirmed API_CacheService, API_ManagementService, API_DiscoveryTest and NexusAccessService were active, valid, API 65.0 and matched the checkpoint after normalizing line endings and trailing whitespace.
+
+Post-deployment run 707aj00001c4oNP passed 11 discovery and 14 Phase 1 test methods with zero failures or skips. The CLI reported 96% org-wide coverage. All five providers and their cache flags remained disabled. No active worker assignment or request logs were found. [Phase 2C.2 limitations](PHASE_2C2_HARDENING.md) still apply to live permission changes and future result publication.
+
 **Phase 2C.2 passed check-only validation on 21 December 2026. No deployment. Phase 2D remains on hold.**
 
 [Hardening evidence](PHASE_2C2_HARDENING.md) records final job 0Afaj00000w2hvVCAQ, 11 discovery and 14 regression passes, 96.34% candidate coverage and 97% stored installed coverage after synchronous tests. The earlier missing coverage rows were repopulated by ordinary test execution. The original reason for their absence remains unknown. PMD has 23 moderate and 12 low findings. Review the new result fingerprint and simulated field denials before deployment.
