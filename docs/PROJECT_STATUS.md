@@ -1,6 +1,14 @@
 # Project status
 
-**Phase 2B is closed. Phase 2B.6 completed in NexusDev on 20 December 2026. Phase 2C has not started and requires separate approval.**
+**Phase 2C.2 passed check-only validation on 21 December 2026. No deployment. Phase 2D remains on hold.**
+
+[Hardening evidence](PHASE_2C2_HARDENING.md) records final job 0Afaj00000w2hvVCAQ, 11 discovery and 14 regression passes, 96.34% candidate coverage and 97% stored installed coverage after synchronous tests. The earlier missing coverage rows were repopulated by ordinary test execution. The original reason for their absence remains unknown. PMD has 23 moderate and 12 low findings. Review the new result fingerprint and simulated field denials before deployment.
+
+**Phase 2C.1 passed check-only validation in NexusDev on 21 December 2026. No deployment. Phase 2D has not started.**
+
+[Validation evidence](PHASE_2C1_VALIDATION.md) records a local reserved-word correction and successful job 0Afaj00000w2fldCAA. All seven [discovery](PHASE_2C.md) tests and 14 Phase 1 methods passed. Dry-run coverage was 536/580 (92.41%). Stored org-wide coverage remains 0% and needs investigation. PMD reported 27 moderate and 12 low findings. Review replay freshness, field access and remaining untested paths before activation. Providers remain disabled.
+
+**Phase 2B is closed.**
 
 [Live verification](PHASE_2B6_RUNTIME.md) closed B24-01. Digest protection, simulated retry backoff, reservation generations and 14 regression methods passed. All five fixtures and temporary access were removed. Atomic handoff and concurrent quota enforcement remain unverified.
 

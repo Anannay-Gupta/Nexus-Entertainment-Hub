@@ -10,8 +10,8 @@ public with sharing class NexusAccessService {
             // Only inspect the caller's own role names, never accept a subject ID.
             for (PermissionSetAssignment grantRow : [
                 SELECT PermissionSet.Name FROM PermissionSetAssignment
-                WHERE AssigneeId = :actor AND IsActive = true
-                AND PermissionSet.Name IN ('Nexus_User','Nexus_Admin')
+                WHERE AssigneeId = :actor AND IsActive = true AND Assignee.IsActive = true AND PermissionSetGroupId = null
+                AND PermissionSet.Name IN ('Nexus_User','Nexus_Admin') WITH SYSTEM_MODE
             ]) {
                 names.add(grantRow.PermissionSet.Name);
             }
@@ -22,6 +22,12 @@ public with sharing class NexusAccessService {
 
     public static Boolean member() {
         return FeatureManagement.checkPermission('Nexus_Access') && assigned('Nexus_User');
+    }
+
+    /** Recheck direct membership on every discovery submission, join and poll. */
+    public static void requireCurrentMember() {
+        roles.remove(UserInfo.getUserId());
+        requireMember();
     }
 
     public static Boolean catalogueManager() {
