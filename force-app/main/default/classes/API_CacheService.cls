@@ -19,6 +19,8 @@ public without sharing class API_CacheService {
     @TestVisible private API_ManagementService.Criteria criteria;
     private Binding reference;
     private String submission;
+    @TestVisible private static Admission pendingAdmission;
+    private Savepoint admission;
 
     private SubmissionRecord recovery;
     private API_Cache__c bindingRow;
@@ -48,6 +50,7 @@ public without sharing class API_CacheService {
         public Integer pageSize;
     }
     @TestVisible private class Projection {
+        public String stamp;
         public Integer version = 1;
         public Datetime observed;
         public Boolean more = false;
@@ -77,7 +80,14 @@ public without sharing class API_CacheService {
         }
         API_CacheService cache = new API_CacheService();
         cache.criteria = API_ManagementService.parse(operation, input);
-        return cache.run();
+        try {
+            return cache.run();
+        } catch (Exception problem) {
+            if (cache.admission != null) { Database.rollback(cache.admission); }
+            throw problem;
+        } finally {
+            if (cache.admission != null) { Database.releaseSavepoint(cache.admission); }
+        }
     }
 
     private static String hash(String value) {
@@ -151,7 +161,13 @@ public without sharing class API_CacheService {
                     AND Expires_At__c > :clock WITH SYSTEM_MODE LIMIT 5]) {
                 pages.put(row.Cache_Key__c,row);
             }
+            for (Route r : routes) {
+                if (r.reason == null && pages.containsKey(r.digest) && decode(pages.get(r.digest),r) == null) {
+                    pages.remove(r.digest);
+                }
+            }
             claims = activeWork(digests);
+            if (!replay) { claimCold(routes,pages,claims); }
         }
         for (Route r : routes) {
             API_ManagementService.GroupResult categoryResult = project(r, pages.get(r.digest), claims.get(r.digest));
@@ -263,6 +279,7 @@ public without sharing class API_CacheService {
         String key = kind + ':' + hash(token);
         List<API_Cache__c> rows = [SELECT Id, Response_Data__c, Expires_At__c FROM API_Cache__c
             WHERE OwnerId = :steward AND Cache_Key__c = :key AND Request_Type__c = 'Other' WITH SYSTEM_MODE LIMIT 1 FOR UPDATE];
+        clock = System.now();
         check(!rows.isEmpty() && rows[0].Expires_At__c > clock);
         receiptRow = rows[0];
         Binding b;
@@ -285,6 +302,8 @@ public without sharing class API_CacheService {
         submission = polling ? reference.submission : 'submit:' + hash(caller + '/' + criteria.submissionKey);
         List<API_Cache__c> rows = [SELECT Id, Response_Data__c, Expires_At__c FROM API_Cache__c
             WHERE OwnerId = :steward AND Cache_Key__c = :submission AND Request_Type__c = 'Other' WITH SYSTEM_MODE LIMIT 1 FOR UPDATE];
+        clock = System.now();
+        if (reference != null) { check(receiptRow.Expires_At__c > clock); }
         bindingRow = rows.isEmpty() ? mapping(submission) : rows[0];
         List<String> parts = new List<String>{criteria.category,criteria.mode,criteria.title,criteria.genre,
             criteria.locale,String.valueOf(criteria.year),String.valueOf(criteria.minimumScore)};
@@ -336,6 +355,125 @@ public without sharing class API_CacheService {
         return token;
     }
 
+    /** Only canonical, authorized new submissions may compete for a Waiting root.
+     * The caller lock serializes the pending cap across different submission keys.
+     */
+    private void claimCold(List<Route> routes, Map<String,API_Cache__c> pages,
+            Map<String,API_Request_Log__c> claims) {
+        List<Route> cold = new List<Route>();
+        for (Route r : routes) {
+            if (r.reason == null && !pages.containsKey(r.digest) && !claims.containsKey(r.digest) &&
+                    API_QuotaService.available(r.provider)) {
+                cold.add(r);
+            }
+        }
+        if (cold.isEmpty()) { return; }
+        admission = Database.setSavepoint();
+        String guard = 'pending:' + hash(String.valueOf(caller));
+        List<API_Cache__c> guards = [SELECT Id FROM API_Cache__c WHERE OwnerId = :steward AND
+            Cache_Key__c = :guard AND Request_Type__c = 'Other' WITH SYSTEM_MODE LIMIT 1 FOR UPDATE];
+        API_Cache__c mutex = mapping(guard);
+        mutex.Response_Data__c = '{"v":1}';
+        if (!guards.isEmpty()) { mutex.Id = guards[0].Id; }
+        upsert as system mutex;
+        Integer pending = [SELECT count() FROM API_Request_Log__c WHERE OwnerId = :steward
+            AND Initiated_By__c = :caller AND In_Flight_Key__c != null WITH SYSTEM_MODE];
+        Nexus_Settings__mdt settings = Nexus_Settings__mdt.getInstance('Default');
+        Integer capacity = Math.min(5,settings.Pending_Group_Limit__c.intValue()) - pending;
+        List<API_Request_Log__c> fresh = new List<API_Request_Log__c>();
+        for (Route r : cold) {
+            if (capacity <= 0) {
+                r.reason = 'USER_LIMIT';
+                continue;
+            }
+            String logical = randomKey();
+            String parameters = JSON.serialize(new List<Object>{'v1',r.category,criteria.title,criteria.genre,
+                criteria.year,criteria.minimumScore,criteria.locale,r.page,criteria.pageSize,
+                criteria.mode == 'Details' ? reference.nativeId : null,r.policy.Policy_Version__c});
+            if (parameters.length() > 4096) {
+                throw new API_ManagementService.InvalidException('INVALID_INPUT');
+            }
+            fresh.add(new API_Request_Log__c(OwnerId=steward,Initiated_By__c=caller,
+                Logical_Request_Key__c=logical,Attempt_Number__c=1,Attempt_Key__c=logical+'-1-1',
+                In_Flight_Key__c=r.digest,State__c='Waiting',Outcome__c='Pending',Provider__c=r.provider,
+                Request_Type__c=criteria.mode,Requested_At__c=clock,Request_Parameters__c=parameters,
+                Work_Expires_At__c=clock.addSeconds(settings.Waiting_Expiry_Seconds__c.intValue())));
+            capacity--;
+        }
+        if (fresh.isEmpty()) { return; }
+        Map<Id,API_Request_Log__c> created = new Map<Id,API_Request_Log__c>();
+        Database.SaveResult[] inserted = Database.insert(fresh,false,AccessLevel.SYSTEM_MODE);
+        Set<String> collisions = new Set<String>();
+        for (Integer i = 0; i < inserted.size(); i++) {
+            if (inserted[i].isSuccess()) {
+                created.put(fresh[i].Id,fresh[i]);
+                claims.put(fresh[i].In_Flight_Key__c,fresh[i]);
+            } else if (inserted[i].getErrors()[0].getStatusCode() == StatusCode.DUPLICATE_VALUE) {
+                collisions.add(fresh[i].In_Flight_Key__c);
+            } else {
+                throw new API_ManagementService.InvalidException('TEMPORARY_FAILURE');
+            }
+        }
+        if (!collisions.isEmpty()) {
+            claims.putAll(activeWork(collisions));
+            for (API_Cache__c row : [SELECT Cache_Key__c, Provider__c, Request_Type__c, Expires_At__c,
+                    Response_Data__c FROM API_Cache__c WHERE OwnerId = :steward AND Cache_Key__c IN :collisions
+                    AND Expires_At__c > :clock WITH SYSTEM_MODE LIMIT 5]) {
+                pages.put(row.Cache_Key__c,row);
+            }
+            for (String key : collisions) {
+                if (!claims.containsKey(key) && !pages.containsKey(key)) {
+                    throw new API_ManagementService.InvalidException('TEMPORARY_FAILURE');
+                }
+            }
+        }
+        if (!created.isEmpty()) {
+            check(pendingAdmission == null && submission == 'submit:' + hash(caller + '/' + criteria.submissionKey));
+            pendingAdmission = new Admission();
+            pendingAdmission.rows = created;
+            pendingAdmission.member = caller;
+            Map<String,String> decisions;
+            try {
+                decisions = API_QuotaService.reserveInitial(pendingAdmission);
+            } finally {
+                pendingAdmission = null;
+            }
+            if (decisions.values().contains('CACHE_HIT')) {
+                Set<String> affected = decisions.keySet();
+                for (API_Cache__c latest : [SELECT Cache_Key__c,Provider__c,Request_Type__c,Expires_At__c,
+                    Response_Data__c FROM API_Cache__c WHERE OwnerId = :steward AND Cache_Key__c IN :affected
+                    WITH SYSTEM_MODE LIMIT 5 FOR UPDATE]) {
+                    pages.put(latest.Cache_Key__c,latest);
+                }
+            }
+            for (Route r : cold) {
+                String decision = decisions.get(r.digest);
+                if (decision == null || decision == 'RESERVED') { continue; }
+                claims.remove(r.digest);
+                if (decision == 'CACHE_HIT') {
+                    check(decode(pages.get(r.digest),r) != null);
+                } else {
+                    r.reason = decision;
+                    recovery.outcomes.put(r.digest,'miss');
+                    bindingRow.Response_Data__c = JSON.serialize(recovery);
+                }
+            }
+        }
+    }
+
+    /** One-use, transaction-local identity. A constructed or deserialized copy cannot match. */
+    public class Admission {
+        public Map<Id,API_Request_Log__c> rows;
+        public Id member;
+    }
+
+    public static Map<Id,API_Request_Log__c> consume(API_QuotaService.Permit permit, Admission ticket) {
+        check(API_QuotaService.valid(permit) && ticket != null && ticket === pendingAdmission &&
+            ticket.member == UserInfo.getUserId());
+        pendingAdmission = null;
+        return ticket.rows;
+    }
+
     private Map<String,API_Request_Log__c> activeWork(Set<String> digests) {
         Map<String,API_Request_Log__c> found = new Map<String,API_Request_Log__c>();
         Set<String> logicalKeys = new Set<String>();
@@ -345,10 +483,10 @@ public without sharing class API_CacheService {
             }
         }
         for (API_Request_Log__c row : [SELECT In_Flight_Key__c, Logical_Request_Key__c, Provider__c,
-                Request_Type__c, State__c, Outcome__c, Work_Expires_At__c, Result_Key__c
+                Request_Type__c, State__c, Release_Reason__c, Outcome__c, Work_Expires_At__c, Result_Key__c
                 FROM API_Request_Log__c WHERE OwnerId = :steward AND Attempt_Number__c = 1
                 AND (In_Flight_Key__c IN :digests OR Logical_Request_Key__c IN :logicalKeys)
-                AND State__c != 'Released' WITH SYSTEM_MODE LIMIT 10]) {
+                AND (State__c != 'Released' OR Release_Reason__c = 'Cache Hit') WITH SYSTEM_MODE LIMIT 10]) {
             if (!replay && row.In_Flight_Key__c != null) {
                 found.put(row.In_Flight_Key__c,row);
             } else if (replay) {
@@ -368,7 +506,7 @@ public without sharing class API_CacheService {
      * @param payload Exact stored JSON.
      * @return Result identity for the existing Result_Key__c field.
      */
-    @TestVisible private static String resultKey(String digest, String logical, String payload) {
+    public static String resultKey(String digest, String logical, String payload) {
         return hash(JSON.serialize(new List<String>{'result-v1',digest,logical,hash(payload)}));
     }
 
@@ -383,7 +521,8 @@ public without sharing class API_CacheService {
     }
 
     private Boolean validResult(Route r, API_Request_Log__c work, API_Cache__c row) {
-        if (row == null || work.State__c != 'Settled' || String.isBlank(row.Response_Data__c) ||
+        if (row == null || (work.State__c != 'Settled' &&
+                !(work.State__c == 'Released' && work.Release_Reason__c == 'Cache Hit')) || String.isBlank(row.Response_Data__c) ||
                 String.isBlank(work.Result_Key__c) || recovery.delivered == null) {
             return false;
         }
@@ -425,6 +564,9 @@ public without sharing class API_CacheService {
     }
 
     private API_ManagementService.GroupResult project(Route r, API_Cache__c row, API_Request_Log__c work) {
+        clock = System.now();
+        if (reference != null) { check(receiptRow.Expires_At__c > clock); }
+        if (criteria.receipt != null) { check(bindingRow.Expires_At__c > clock); }
         API_ManagementService.GroupResult g = new API_ManagementService.GroupResult();
         g.category = r.category;
         g.provider = r.provider;
@@ -483,10 +625,77 @@ public without sharing class API_CacheService {
         return g;
     }
 
+    // Stamp the exact normalized object bytes plus the canonical route. The existing
+    // result-v1 receipt fingerprint continues to cover the entire persisted string.
+    @TestVisible private static String stamped(String digest, Projection page) {
+        page.stamp = null;
+        String body = JSON.serialize(page,true);
+        return '{"stamp":"' + hash(digest + ':' + body) + '",' + body.substring(1);
+    }
+
+    private static Boolean exact(String digest, String payload) {
+        String prefix = '{"stamp":"';
+        Integer endHash = prefix.length() + 64;
+        if (!payload.startsWith(prefix) || payload.length() <= endHash + 2 ||
+                payload.substring(endHash,endHash + 2) != '",') { return false; }
+        String body = '{' + payload.substring(endHash + 2);
+        return hash(digest + ':' + body).equals(payload.substring(prefix.length(),endHash));
+    }
+
+    /** Rebuild the authoritative route from private admission parameters. A cache mismatch
+     * is a miss. Only the quota coordinator can supply the permit.
+     */
+    public static String checkedResult(API_QuotaService.Permit permit, API_Request_Log__c root, API_Cache__c row) {
+        if (row == null) { return null; }
+        return matchRoute(permit,root,row);
+    }
+
+    /** Replay the canonical route independently of any client or event attributes. */
+    public static Boolean validRoute(API_QuotaService.Permit permit, API_Request_Log__c root) {
+        return matchRoute(permit,root,null) != null;
+    }
+
+    private static String matchRoute(API_QuotaService.Permit permit, API_Request_Log__c root, API_Cache__c row) {
+        if (!API_QuotaService.valid(permit) || String.isBlank(root.Request_Parameters__c)) { return null; }
+        try {
+            List<Object> args = (List<Object>)JSON.deserializeUntyped(root.Request_Parameters__c);
+            if (args.size() != 11 || (String)args[0] != 'v1') { return null; }
+            API_CacheService reader = new API_CacheService();
+            reader.steward = root.OwnerId;
+            API_ManagementService.Criteria c = new API_ManagementService.Criteria();
+            reader.criteria = c;
+            c.mode = root.Request_Type__c;
+            c.category = (String)args[1];
+            c.title = (String)args[2];
+            c.genre = (String)args[3];
+            c.year = (Integer)args[4];
+            if (args[5] != null) { c.minimumScore = Decimal.valueOf(String.valueOf(args[5])).setScale(2); }
+            c.locale = (String)args[6];
+            Integer page = (Integer)args[7];
+            c.pageSize = (Integer)args[8];
+            if (page < 1 || c.pageSize < 1 || c.pageSize > Nexus_Settings__mdt.getInstance('Default').Page_Size_Limit__c ||
+                    c.pageSize > 20 || !root.Provider__c.equals(PROVIDERS.get(c.category))) { return null; }
+            reader.reference = new Binding();
+            reader.reference.nativeId = (String)args[9];
+            reader.reference.policy = (String)args[10];
+            Route r = reader.route(c.category);
+            if (r.reason != null) { return null; }
+            r.digest = hash(r.baseKey + '/' + page);
+            if (!r.digest.equals(root.In_Flight_Key__c)) { return null; }
+            if (row == null) { return r.digest; }
+            if (reader.decode(row,r) == null) { return null; }
+            return resultKey(r.digest,root.Logical_Request_Key__c,row.Response_Data__c);
+        } catch (Exception invalid) {
+            return null;
+        }
+    }
+
     /** Only fully validated, normalized projections can cross the private storage boundary. */
     @TestVisible private Projection decode(API_Cache__c row, Route r) {
-        if (row == null || row.Expires_At__c <= clock || row.Provider__c != r.provider || row.Request_Type__c != criteria.mode ||
-            String.isBlank(row.Response_Data__c) || row.Response_Data__c.length() > 32768) {
+        clock = System.now();
+        if (row == null || !r.digest.equals(row.Cache_Key__c) || row.Expires_At__c == null ||
+            row.Expires_At__c <= clock || !r.provider.equals(row.Provider__c) || !criteria.mode.equals(row.Request_Type__c) ||
+            String.isBlank(row.Response_Data__c) || row.Response_Data__c.length() > 32768 || !exact(r.digest,row.Response_Data__c)) {
             return null;
         }
         try {

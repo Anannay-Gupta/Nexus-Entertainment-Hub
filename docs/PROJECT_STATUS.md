@@ -1,6 +1,34 @@
 # Project status
 
-**Phase 2C is closed. Phase 2D has not started and requires separate approval.**
+**Phase 2D.3C.2 passed check-only validation on 22 December 2026. No deployment.**
+
+[Dispatch hardening](PHASE_2D3C2_HARDENING.md) records NexusDev job 0Afaj00000w6ORFCA2, 11 components and 76/76 tests. Native enqueue returned a 15-character ID. Canonical 18-character binding, duplicate rejection and rollback passed without rule changes. Candidate coverage reached 94.39%, dispatch runtime 86.51% and stored org coverage 96%. PMD found 68 moderate and 129 low findings, none high or critical. Worker identity, live handoff and independent contention remain unverified. Providers are disabled, the worker unassigned and recovery unscheduled. Phase 2E has not started.
+
+**Phase 2D.3C.1 passed check-only in NexusDev on 22 December 2026. No deployment.**
+
+[Validation results](PHASE_2D3C1_VALIDATION.md) record final job 0Afaj00000w6LunCAE, 11 components, 67/67 tests (62 planned plus five diagnostics), 92.22% candidate coverage and 96% stored org coverage. PMD found 67 moderate and 118 low findings, none high or critical. Hold production execution pending native job binding, worker identity, recovery and independent contention evidence. Dispatch runtime coverage is 57.63%. Providers remain disabled and the sweep unscheduled. Phase 2E has not started.
+
+**Phase 2D.3C implemented locally. Salesforce compilation and testing pending.**
+
+[Reservation and dispatch](PHASE_2D3C_HANDOFF.md) adds member-scoped admission, batch quota planning, after-commit event metadata, worker binding, a Queueable, an unscheduled recovery sweep and ten Apex tests. Local conversion and XML checks passed. PMD found 67 moderate and 109 low findings, none high or critical. The 62-method candidate suite has not run. Subscriber identity configuration, sender and independent evidence bindings remain gated. Phase 2C remains installed. Providers stay disabled and Phase 2E has not started.
+
+**Phase 2D.3B design amendment complete. Implementation and runtime verification await separate approval.**
+
+[Member reservation design](PHASE_2D3B_DESIGN_AMENDMENT.md) specifies a session-bound first reservation for newly claimed discovery work. Dispatch, retries, settlement and recovery remain worker-only. Review the proposed capability, batch lock order, partial-denial handling and event reference storage before coding. Local review only. Phase 2C remains deployed, providers remain disabled and Phase 2E has not started.
+
+**Phase 2D.3A assessment completed on 22 December 2026. Phase 2D.3B is on hold for review.**
+
+[Execution feasibility](PHASE_2D3A_EXECUTION_FEASIBILITY.md) records read-only NexusDev checks and a local PMD review (52 moderate, 75 low). The first reservation has no production caller. Approve the member-to-reservation handoff, worker controls, encoding and isolated concurrency plan before implementation. Phase 2C remains deployed. All five providers remain disabled. No Apex tests were rerun or org changes made.
+
+**Phase 2D.2 passed check-only validation in NexusDev on 21 December 2026. Phase 2C remains deployed. Phase 2E has not started.**
+
+[Hardening evidence](PHASE_2D2_HARDENING.md) covers post-lock timing, rollback, projection integrity and provider safeguards. Job 0Afaj00000w2rYHCAY passed 52 methods with 95.07% candidate coverage and 96% stored org coverage. PMD reported 52 moderate and 75 low findings. Review the cache encoding change before future publication. Provider flags remain off. Real concurrency and transport execution still require separate verification.
+
+**Phase 2D.1 passed check-only validation against NexusDev on 21 December 2026. Phase 2C remains deployed. Phase 2E has not started.**
+
+[Validation report](PHASE_2D1_VALIDATION.md) records two corrected test fixtures, strengthened quota assertions and final job 0Afaj00000w2ogrCAA. All 18 quota and 25 regression methods passed. Candidate coverage was 94.86% and installed coverage was 96%. PMD reported 49 moderate and 59 low findings. Review lock timing, cache freshness and provider policy gaps before activation. [Phase 2D](PHASE_2D.md) remains local with a test-only transport. Real concurrent transactions and permanent worker execution remain unverified.
+
+**Phase 2C is closed.**
 
 [Phase 2C.3 verification in NexusDev](PHASE_2C3_RUNTIME.md) on 21 December 2026 confirmed live disabled-route and invalid-reference checks, verified rollback and 25 passing installed test methods in job 707aj00001c57pU. Positive cache and receipt paths used isolated fixtures. Org-wide coverage was 96%. All five providers remained disabled and no synthetic records remained.
 

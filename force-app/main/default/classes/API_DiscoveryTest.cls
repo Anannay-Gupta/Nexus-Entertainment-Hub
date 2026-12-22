@@ -36,7 +36,7 @@ private with sharing class API_DiscoveryTest {
         p.items.add(item);
         p.nativeIds.add('12345');
         return new API_Cache__c(Cache_Key__c=digest(input), Provider__c='TMDB', Request_Type__c='Search',
-            Expires_At__c=System.now().addMinutes(5), Response_Data__c=JSON.serialize(p,true));
+            Expires_At__c=System.now().addMinutes(5), Response_Data__c=API_CacheService.stamped(digest(input),p));
     }
 
     @IsTest static void denyBeforeReadingPrivateCache() {
@@ -194,15 +194,15 @@ private with sharing class API_DiscoveryTest {
         API_CacheService.Projection p = (API_CacheService.Projection)JSON.deserializeStrict(
             row.Response_Data__c,API_CacheService.Projection.class);
         p.items[0].itemRef = token();
-        row.Response_Data__c = JSON.serialize(p,true);
+        row.Response_Data__c = API_CacheService.stamped(row.Cache_Key__c,p);
         Assert.isNull(service.decode(row,r),'Never accept a shared caller handle');
         p.items[0].itemRef = null;
         p.observed = System.now().addMinutes(-16);
-        row.Response_Data__c = JSON.serialize(p,true);
+        row.Response_Data__c = API_CacheService.stamped(row.Cache_Key__c,p);
         Assert.isNull(service.decode(row,r),'Policy TTL caps row expiry');
         p.observed = System.now().addSeconds(-1);
         p.items[0].synopsis = 'x'.repeat(32768);
-        row.Response_Data__c = JSON.serialize(p,true);
+        row.Response_Data__c = API_CacheService.stamped(row.Cache_Key__c,p);
         Assert.isNull(service.decode(row,r),'Oversized valid JSON must be rejected');
         Test.stopTest();
     }
@@ -283,7 +283,8 @@ private with sharing class API_DiscoveryTest {
             Assert.areEqual('READY',API_ManagementService.poll(receipt,false).state,'First delivery');
             Assert.areEqual('READY',API_ManagementService.poll(receipt,false).state,'Same snapshot');
         }
-        page.Response_Data__c = page.Response_Data__c.replace('Noir','Other');
+        page.Response_Data__c = API_CacheService.stamped(page.Cache_Key__c, (API_CacheService.Projection)
+            JSON.deserializeStrict(page.Response_Data__c.replace('Noir','Other'),API_CacheService.Projection.class));
         update page;
         System.runAs(member) {
             expired(receipt);
@@ -315,7 +316,8 @@ private with sharing class API_DiscoveryTest {
         System.runAs(member) {
             expired(receipt);
         }
-        page.Response_Data__c = page.Response_Data__c.replace('Noir','Substitute');
+        page.Response_Data__c = API_CacheService.stamped(page.Cache_Key__c, (API_CacheService.Projection)
+            JSON.deserializeStrict(page.Response_Data__c.replace('Noir','Substitute'),API_CacheService.Projection.class));
         insert page;
         System.runAs(member) {
             expired(receipt);
@@ -337,7 +339,7 @@ private with sharing class API_DiscoveryTest {
         p.items[0].synopsis = 'restricted text';
         p.items[0].externalScore = 8;
         p.items[0].genres = new List<String>{'Drama'};
-        page.Response_Data__c = JSON.serialize(p,true);
+        page.Response_Data__c = API_CacheService.stamped(page.Cache_Key__c,p);
         insert page;
         Test.startTest();
         System.runAs(NexusTestDataFactory.actor('nxone')) {
